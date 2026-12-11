@@ -4,5 +4,5 @@
 i = 1         # 초기값 설정
 while i < 6:  # 조건 검사
     print(i, end=' ')
-    i += 1 # 갱신
+    i += 1    # 갱신
 print()

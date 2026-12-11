@@ -162,10 +162,9 @@ print(xmas)</code></pre>
 <figure class="fig">
 <img class="gfx" src="img/ch07/ch07_img02.png" style="width:95%" alt="figure">
 <p><figcaption>그림 7.1: 모듈 import 구조</figcaption></figure></p>
-<div class="box note"><span class="chip">잠깐</span><span class="box-title">import ~ as 문법</span><p>모듈 내에 있는 클래스나 메소드를 활용할 때 점으로 연결하는데, 모듈 이름이 너무 긴 경우 계속해서 이름을 써주는 것이 번거로울 수 있다.
-이때, <code>as</code>를 활용하여 모듈의 새 이름을 지정할 수 있다.
-<code>import ~ as</code>가 긴 모듈 이름을 간략하게 부르는 별명을 붙여주는 방법이라고 한다면,
-<code>from ~ import</code> 구문 역시 호출을 간단하게 하는 방법이다.
+<div class="box note"><span class="chip">잠깐</span><span class="box-title">import ~ as 문법</span><p><code>import ~ as</code>가 긴 모듈 이름을 간략하게 부르는 별명을 붙여주는 방법이라고 한다면,
+<code>from ~ import</code>는 모듈 이름 없이 필요한 요소를 바로 호출할 수 있게 하는 방법이다.
+전자는 별칭 뒤에 점(<code>.</code>)을 붙여 접근하고, 후자는 가져온 이름을 그대로 사용한다는 차이가 있다.
 두 방식의 차이를 이해하고 상황에 맞게 선택하는 것이 좋다.</p></div>
 <div class="box keypoint"><span class="chip">요점</span><p><code>import 모듈</code>은 모듈 전체를, <code>from 모듈 import 이름</code>은 특정 요소만 가져온다.
 <code>as</code>를 사용하면 모듈에 짧은 별칭을 붙여 코드를 간결하게 작성할 수 있다.
@@ -181,7 +180,7 @@ print(xmas)</code></pre>
 이 클래스들은 날짜, 시간, 시간대, 시간대 정보를 편리하게 이용할 수 있는 기능을 가지고 있다.
 이를 사용하기 위해서는 앞 절에서 배운 것과 같이 <code>import datetime</code>이라고 입력하면 된다.</p>
 <h3>현재 날짜와 시간</h3>
-<p><code>datetime.datetime.now()</code> 메소드를 이용하면 현재의 년, 월, 일, 시, 분, 초, 밀리초(ms)
+<p><code>datetime.datetime.now()</code> 메소드를 이용하면 현재의 년, 월, 일, 시, 분, 초, 마이크로초(\(\mu\)s)
 단위의 시간까지 나타난다.
 <code>datetime</code> 모듈 안에서 <code>datetime</code>이라는 클래스는 날짜와 시간에 관련된 여러 가지 기능을 제공한다.
 이 클래스의 함수에 접근하기 위해서는 <code>datetime.datetime</code>과 같이 클래스 이름 다음에
@@ -198,11 +197,13 @@ print(datetime.datetime.now())
 
 start_time = dt.datetime.now()
 print(start_time)</code></pre><div class="listing-caption">코드 7.8: as 별칭으로 datetime 간결하게 쓰기</div></div>
+<pre class="pyout">2025-01-02 06:58:02.337158</pre>
 <p>또는 <code>from datetime import datetime</code> 구문을 사용하면 더욱 간결하게 쓸 수 있다.</p>
 <div class="listing"><pre class="line-numbers"><code class="language-python">from datetime import datetime
 
 start_time = datetime.now()
 print(start_time)</code></pre><div class="listing-caption">코드 7.9: from import로 datetime 직접 호출</div></div>
+<pre class="pyout">2025-01-02 06:58:15.550241</pre>
 <p>오늘 날짜만 필요하다면 <code>date.today()</code>를 사용한다.
 <code>date</code> 클래스는 날짜에 관련된 정보를 포함하고 있으므로 이를 이용하면
 오늘의 날짜를 간단하게 살펴볼 수 있다.
@@ -218,7 +219,7 @@ print(today.day)    # 6</code></pre><div class="listing-caption">코드 7.10: da
 <figure class="fig">
 <img class="gfx" src="img/ch07/ch07_img03.png" style="width:95%" alt="figure">
 <p><figcaption>그림 7.2: datetime 객체의 구성요소</figcaption></figure></p>
-<p>그림 7.2은 <code>datetime</code> 객체가 어떤 구성요소로 이루어져 있는지를 보여 준다. <code>datetime</code> 객체는 날짜 부분(<code>year</code>, <code>month</code>, <code>day</code>)과 시간 부분(<code>hour</code>, <code>minute</code>, <code>second</code>)으로 구성되며, 각 속성에 점(<code>.</code>) 연산자로 접근할 수 있다.</p>
+<p>그림 7.2는 <code>datetime</code> 객체가 어떤 구성요소로 이루어져 있는지를 보여 준다. <code>datetime</code> 객체는 날짜 부분(<code>year</code>, <code>month</code>, <code>day</code>)과 시간 부분(<code>hour</code>, <code>minute</code>, <code>second</code>)으로 구성되며, 각 속성에 점(<code>.</code>) 연산자로 접근할 수 있다.</p>
 <p>파이썬은 <code>dir()</code> 함수를 제공하는데 이 함수는 모듈이 가진 클래스의 목록을 출력해 준다.
 따라서 다음과 같은 방법으로 <code>datetime</code> 모듈이 어떤 클래스와 속성, 메소드를 가지고
 있는지 살펴볼 수 있다.</p>
@@ -227,7 +228,7 @@ print(dir(datetime))</code></pre>
 <pre class="termout">['MAXYEAR', 'MINYEAR', '__builtins__',..., 'date', 'datetime',
  'datetime_CAPI', 'time', 'timedelta', 'timezone', 'tzinfo']</pre>
 <div class="listing-caption">코드 7.11: dir()로 모듈의 구성 요소 살펴보기</div>
-<p>위의 결과에서 MAXYEAR는 <code>datetime</code> 오브젝트가 표현 가능한 최대 년도로 9999 값을 가지며,
+<p>위의 결과에서 MAXYEAR는 <code>datetime</code> 객체가 표현 가능한 최대 연도로 9999 값을 가지며,
 MINYEAR는 1 값을 가진다.
 <code>datetime</code> 모듈은 <code>date</code>, <code>datetime</code>, <code>datetime_CAPI</code>, <code>time</code>,
 <code>timedelta</code>, <code>timezone</code>, <code>tzinfo</code>와 같은 클래스를 포함하고 있다.</p>
@@ -292,7 +293,7 @@ print('100일 전:', minus100day)</code></pre>
 <div class="table-wrap"><div class="table-caption">표 7.2: timedelta 키워드 인자</div><table><tr><th><strong>나타내는 날짜</strong></th><th><strong>코드</strong></th></tr><tr><td>1주</td><td><code>datetime.timedelta(weeks = 1)</code></td></tr><tr><td>1일</td><td><code>datetime.timedelta(days = 1)</code></td></tr><tr><td>1시간</td><td><code>datetime.timedelta(hours = 1)</code></td></tr><tr><td>1분</td><td><code>datetime.timedelta(minutes = 1)</code></td></tr><tr><td>1초</td><td><code>datetime.timedelta(seconds = 1)</code></td></tr><tr><td>1밀리초</td><td><code>datetime.timedelta(milliseconds = 1)</code></td></tr><tr><td>1마이크로초</td><td><code>datetime.timedelta(microseconds = 1)</code></td></tr></table></div>
 <h3>날짜 포매팅  —  strftime</h3>
 <p><code>strftime()</code> 메소드를 사용하면 날짜와 시간을 원하는 형식의 문자열로 변환할 수 있다.
-이 기능은 <code>datetime</code>의 기능과 유사하다.</p>
+4장에서 배운 f-문자열 포매팅처럼 형식 지정자로 출력 모양을 정한다.</p>
 <div class="listing"><pre class="line-numbers"><code class="language-python">import datetime as dt
 
 now = dt.datetime.now()
@@ -383,7 +384,7 @@ print(m.sin(m.radians(90)))  # 1.0 -- 올바른 결과!</code></pre><div class="
 이 언어는 1980년대 이후 컴퓨터 과학을 배우는 대부분의 대학에서 핵심적인 언어로 활용되어 왔으며,
 지금도 많은 개발자들이 이용하고 있다.
 파이썬 언어 역시 내부의 핵심 기능은 <strong>C 언어</strong>로 구성되어 있는데
-이 C 언어에는 <code>math.h</code>라는 헤드 파일과 표준 수학 라이브러리가 존재한다.
+이 C 언어에는 <code>math.h</code>라는 헤더 파일과 표준 수학 라이브러리가 존재한다.
 파이썬의 <code>math</code> 모듈은 대부분 C 언어에 있는 표준 수학 라이브러리를 그대로 이용하고 있다.</p></div>
 <h3>random 모듈</h3>
 <p><code>random</code> 모듈은 임의의 수를 생성하는 기능을 제공한다.
@@ -446,18 +447,18 @@ print('이번 주 로또 번호:', lotto)</code></pre>
 <p><code>pip</code>은 파이썬 패키지를 설치하고 관리하는 명령줄 도구이다.
 파이썬을 설치하면 함께 제공된다.
 터미널(명령 프롬프트)에서 다음과 같이 사용한다.</p>
-<pre class="pyout pyrepl shell">pip<span class="w"> </span>install<span class="w"> </span>package_name<span class="w"> </span><span class="c1"># 패키지 설치</span>
-pip<span class="w"> </span>uninstall<span class="w"> </span>package_name<span class="w"> </span><span class="c1"># 패키지 제거</span>
-pip<span class="w"> </span>list<span class="w"> </span><span class="c1"># 설치된 패키지 목록 보기</span>
-pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>package<span class="w"> </span><span class="c1"># 최신 버전으로 업그레이드</span></pre>
+<pre class="pyout pyrepl shell">pip<span class="w"> </span>install<span class="w"> </span>package_name<span class="w">      </span><span class="c1"># 패키지 설치</span>
+pip<span class="w"> </span>uninstall<span class="w"> </span>package_name<span class="w">     </span><span class="c1"># 패키지 제거</span>
+pip<span class="w"> </span>list<span class="w">                       </span><span class="c1"># 설치된 패키지 목록 보기</span>
+pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>package<span class="w">  </span><span class="c1"># 최신 버전으로 업그레이드</span></pre>
 <p>예를 들어 데이터 분석에 많이 쓰이는 <code>numpy</code> 패키지를 설치하려면 다음과 같이 입력한다.</p>
 <pre class="pyout pyrepl shell">pip<span class="w"> </span>install<span class="w"> </span>numpy</pre>
-<div class="box note"><span class="chip">잠깐</span><span class="box-title"><code>externally-managed-environment</code> 오류가 난다면</span><p>최근 파이썬 배포판(예: Homebrew, Ubuntu 24.04 이상)에서는 시스템 파이썬에 직접 <code>pip install</code>을 실행하면 <code>error: externally-managed-environment</code> 오류가 발생한다.
-이는 시스템 파이썬을 보호하기 위한 정책(PEP 668)이며, 오류가 아니다.
+<div class="box note"><span class="chip">잠깐</span><span class="box-title"><code>externally-managed-environment</code> 오류가 난다면</span><p>최근 파이썬 배포판(예: Homebrew, Ubuntu 24.04 이상)에서는 시스템 파이썬에 직접 <code>pip install</code>을 실행하면 <code>error: externally-managed-environment</code> 오류 메시지가 나타난다.
+이는 고장이 아니라 시스템 파이썬을 보호하기 위한 의도된 정책(PEP 668)이다.
 이런 경우 아래처럼 <strong class="term-ko">가상환경</strong><sup class="term">virtual environment</sup>을 먼저 만들어 활성화한 뒤 그 안에서 <code>pip install</code>을 실행하면 된다. 가상환경의 자세한 설명은 이 절 뒤쪽 <strong>가상환경</strong> 항목에서 다룬다.</p>
-<pre class="pyout pyrepl shell">python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>myenv<span class="w"> </span><span class="c1"># 가상환경 생성</span>
-<span class="nb">source</span><span class="w"> </span>myenv/bin/activate<span class="w"> </span><span class="c1"># 활성화 (macOS·리눅스)</span>
-pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span><span class="c1"># 가상환경 안에 설치</span></pre></div>
+<pre class="pyout pyrepl shell">python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>myenv<span class="w">      </span><span class="c1"># 가상환경 생성</span>
+<span class="nb">source</span><span class="w"> </span>myenv/bin/activate<span class="w">  </span><span class="c1"># 활성화 (macOS·리눅스)</span>
+pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w">          </span><span class="c1"># 가상환경 안에 설치</span></pre></div>
 <figure class="fig">
 <img class="gfx" src="img/ch07/ch07_img04.png" style="width:85%" alt="figure">
 <p><figcaption>그림 7.3: pip 패키지 설치 과정</figcaption></figure></p>
@@ -489,10 +490,10 @@ print(a.sum())   # 15 -- 합계</code></pre><div class="listing-caption">코드 
 <p>이때 <strong class="term-ko">가상환경</strong><sup class="term">virtual environment</sup>을 사용하면
 프로젝트별로 독립적인 패키지 환경을 만들 수 있다.
 가상환경은 각 프로젝트에 전용 "작업 공간"을 만들어 주는 것과 같다.</p>
-<pre class="pyout pyrepl shell">python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>myenv<span class="w"> </span><span class="c1"># 가상환경 생성 (macOS·리눅스는 python3)</span>
-<span class="nb">source</span><span class="w"> </span>myenv/bin/activate<span class="w"> </span><span class="c1"># 활성화 -- macOS·리눅스</span>
-myenv<span class="se">\S</span>cripts<span class="se">\a</span>ctivate<span class="w"> </span><span class="c1"># 활성화 -- 윈도우 (자신의 OS에 맞는 한 줄만 실행)</span>
-deactivate<span class="w"> </span><span class="c1"># 가상환경 비활성화</span></pre>
+<pre class="pyout pyrepl shell">python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>myenv<span class="w">       </span><span class="c1"># 가상환경 생성 (macOS·리눅스는 python3)</span>
+<span class="nb">source</span><span class="w"> </span>myenv/bin/activate<span class="w">  </span><span class="c1"># 활성화 -- macOS·리눅스</span>
+myenv<span class="se">\S</span>cripts<span class="se">\a</span>ctivate<span class="w">     </span><span class="c1"># 활성화 -- 윈도우 (자신의 OS에 맞는 한 줄만 실행)</span>
+deactivate<span class="w">                 </span><span class="c1"># 가상환경 비활성화</span></pre>
 <p>가상환경을 활성화한 상태에서 <code>pip install</code>을 실행하면 패키지가 해당 가상환경에만 설치된다.
 따라서 다른 프로젝트에 영향을 주지 않으며, 프로젝트가 끝나면 가상환경 폴더를 삭제하면
 깔끔하게 정리된다.

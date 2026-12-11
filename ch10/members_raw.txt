@@ -1,0 +1,9 @@
+# members_raw.txt
+홍길동 / 010-1234-5678 / hong@email.com / 서울
+김유신 010.9876.5432 kim_ys@company.co.kr 부산
+이순신, 010 1111 2222, lee@navy.kr, 여수
+ 강감찬 (010)3333-4444 kang@goryeo.com 개성
+장영실 / 010-5555-6666 / jang@joseon.kr / 서울
+율곡 이이 010.7777.8888 yulgok@edu.kr 파주
+신사임당, 01022223333, shin@art.com, 강릉
+세종 010-9999-0000 sejong@hangul.kr 서울

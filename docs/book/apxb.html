@@ -75,8 +75,8 @@
 <h2 id="sec2">B.2 이름·범위 오류</h2>
 <h3><code>NameError: name 'x' is not defined</code></h3>
 <p>정의되지 않은 변수·함수를 사용하면 발생한다. 가장 먼저 의심해야 할 것은 <strong>철자와 대소문자</strong>이다. 파이썬은 <code>Print</code>와 <code>print</code>, <code>List</code>와 <code>list</code>를 다른 이름으로 본다. 다른 모듈에 있는 함수를 쓰려고 했다면 파일 맨 위에 <code>import</code> 문을 빼먹지 않았는지도 확인한다.</p>
-<h3><code>UnboundLocalError: local variable 'x' referenced before assignment</code></h3>
-<p>함수 안에서 같은 이름의 변수에 <strong>대입</strong>한 줄이 있어 파이썬이 그 변수를 <strong>지역 변수</strong>로 간주했지만, 그 줄보다 앞에서 값을 읽었을 때 발생한다. 함수 어디서든 <code>x = ...</code>이라고 적으면 파이썬은 <code>x</code>를 그 함수의 지역 변수로 처음부터 끝까지 취급한다. 전역 변수를 함수 안에서 변경하려면 함수 첫 줄에 <code>global x</code>를 적어야 한다.</p>
+<h3><code>UnboundLocalError: cannot access local variable 'x' where it is not associated with a value</code></h3>
+<p>(파이썬 3.10 이하에서는 <code>local variable 'x' referenced before assignment</code>로 표시된다.) 함수 안에서 같은 이름의 변수에 <strong>대입</strong>한 줄이 있어 파이썬이 그 변수를 <strong>지역 변수</strong>로 간주했지만, 그 줄보다 앞에서 값을 읽었을 때 발생한다. 함수 어디서든 <code>x = ...</code>이라고 적으면 파이썬은 <code>x</code>를 그 함수의 지역 변수로 처음부터 끝까지 취급한다. 전역 변수를 함수 안에서 변경하려면 함수 첫 줄에 <code>global x</code>를 적어야 한다.</p>
 <h2 id="sec3">B.3 타입·값 오류</h2>
 <h3><code>TypeError: unsupported operand type(s) for +: 'int' and 'str'</code></h3>
 <p>서로 다른 자료형을 직접 연산할 때 발생한다. <code>age = input('나이?')</code>처럼 입력받은 값은 <code>str</code>이므로, 숫자처럼 더하려면 <code>int(input(…))</code>로 명시적 형 변환을 해 주거나 f-string(<code>f'{age}살입니다'</code>)으로 문자열에 끼워 넣는다.</p>

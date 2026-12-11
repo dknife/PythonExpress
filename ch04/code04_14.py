@@ -5,7 +5,7 @@ x1 = 10
 x2 = 20
 x3 = 30
 
-def my_function() :
+def my_function():
     global x1
 
     x1 = 1   # 전역변수 x1 (global로 선언됨)

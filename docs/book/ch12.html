@@ -97,7 +97,7 @@
 <li><strong>데이터 수집</strong>: 데이터베이스, 웹 크롤링, IoT 센서, 설문조사 등 다양한 소스에서 데이터를 모은다.
  실제 프로젝트에서는 데이터 수집이 전체 작업의 상당 부분을 차지하는 경우가 많다.</li>
 <li><strong>데이터 정리</strong>: 수집된 원시 데이터는 결측값(빠진 값), 이상치(비정상적으로 크거나 작은 값), 중복 데이터, 형식 불일치 등 다양한 문제를 포함하고 있다.
- 이를 분석 가능한 형태로 가공하는 과정을 <strong class="term-ko">데이터 전처리</strong><sup class="term">data wrangling</sup>라 한다.
+ 이를 분석 가능한 형태로 가공하는 과정을 <strong class="term-ko">데이터 전처리</strong><sup class="term">data preprocessing</sup>라 한다.
  데이터 과학자들은 전체 작업 시간의 약 80%를 이 단계에 쓴다고 알려져 있다.</li>
 <li><strong>데이터 분석</strong>: 정리된 데이터에서 통계적 방법이나 머신러닝 알고리즘을 적용하여 패턴과 인사이트를 찾는다.
  예를 들어 "어떤 요인이 매출에 가장 큰 영향을 미치는가?", "이 환자가 특정 질병에 걸릴 확률은 얼마인가?" 등의 질문에 답하는 단계이다.</li>
@@ -168,7 +168,7 @@ print(df)</code></pre>
 <figure class="fig">
 <img class="gfx" src="img/ch12/ch12_img03.png" style="width:68%" alt="figure">
 <p><figcaption>그림 12.2: DataFrame의 구조</figcaption></figure></p>
-<p>그림 12.2은 DataFrame의 구조를 시각적으로 보여 준다. DataFrame은 행 인덱스와 열 이름으로 구성된 2차원 표 구조이며, 각 열은 하나의 Series에 해당한다. DataFrame을 만드는 가장 일반적인 방법은 위와 같이 딕셔너리를 사용하는 것이다.
+<p>그림 12.2는 DataFrame의 구조를 시각적으로 보여 준다. DataFrame은 행 인덱스와 열 이름으로 구성된 2차원 표 구조이며, 각 열은 하나의 Series에 해당한다. DataFrame을 만드는 가장 일반적인 방법은 위와 같이 딕셔너리를 사용하는 것이다.
 딕셔너리의 키가 열 이름이 되고, 값(리스트)이 각 열의 데이터가 된다.
 왼쪽의 0, 1, 2, 3은 자동으로 생성된 행 인덱스이다.</p>
 <h3>CSV 파일 읽기/쓰기</h3>
@@ -191,6 +191,11 @@ df.to_csv('scores.csv', index=False, encoding='utf-8-sig')
 # CSV 파일을 읽어 DataFrame 생성
 df2 = pd.read_csv('scores.csv', encoding='utf-8-sig')
 print(df2)</code></pre><div class="listing-caption">코드 12.3: CSV 파일 읽기와 쓰기</div></div>
+<pre class="pyout">    이름  국어  영어  수학
+0  홍길동  85  90  78
+1  김철수  92  88  95
+2  이영희  78  82  88
+3  박지민  95  91  87</pre>
 <p><code>df.to_csv()</code>에서 <code>index=False</code>는 행 인덱스(0, 1, 2,...)를 파일에 쓰지 않도록 한다.
 <code>encoding='utf-8-sig'</code>는 엑셀에서 파일을 열 때 한글이 깨지지 않도록 BOM을 추가하며, 읽을 때도 같은 인코딩을 지정한다.
 <code>pd.read_csv()</code>는 CSV 파일을 읽어 자동으로 DataFrame을 생성한다. 열 이름, 자료형 추론, 결측값 처리 등을 자동으로 수행해 주므로 매우 편리하다.</p>
@@ -308,7 +313,7 @@ Name: 0, dtype: object
 <h2 id="sec3">12.3 데이터 정리와 가공</h2>
 <p>실제 데이터는 교과서에 나오는 깔끔한 데이터와 다르다.
 결측값(빠진 값), 잘못된 형식, 중복 데이터, 이상치 등 다양한 문제를 포함하고 있다.
-이를 분석 가능한 형태로 만드는 과정을 <strong class="term-ko">데이터 전처리</strong><sup class="term">data wrangling</sup>라 하며, 데이터 과학자들이 가장 많은 시간을 쏟는 단계이기도 하다.</p>
+이를 분석 가능한 형태로 만드는 과정을 <strong class="term-ko">데이터 전처리</strong><sup class="term">data preprocessing</sup>라 하며, 데이터 과학자들이 가장 많은 시간을 쏟는 단계이기도 하다.</p>
 <p>이 절에서는 결측값을 발견하고 처리하는 방법, 데이터를 정렬하고 새로운 열을 추가하는 방법, 그리고 그룹별로 데이터를 집계하는 방법을 단계적으로 배운다.
 각 단계에서 판다스가 제공하는 메소드를 사용하되, 그 메소드가 <strong>왜</strong> 필요하고 <strong>어떤 상황</strong>에서 사용하는지를 함께 이해하는 것이 중요하다.</p>
 <h3>실습 데이터 준비</h3>
@@ -594,8 +599,8 @@ plt.show()</code></pre><div class="listing-caption">코드 12.13: 시험 점수 
 <p><code>bins=15</code>는 데이터를 15개의 구간으로 나누라는 의미이다.
 <code>bins</code> 값이 작으면 큰 그림이 보이고, 크면 세밀한 분포가 드러난다.
 <code>edgecolor='white'</code>는 각 막대의 테두리를 흰색으로 하여 막대 간 구분을 명확하게 한다.
-<code>plt.axvline()</code>은 수직선을 그리는 함수로, 여기서는 빨간 점선으로 평균값의 위치를 표시한다.
-<code>linestyle='–'</code>는 점선을 의미하며, <code>'-'</code>는 실선, <code>':'</code>는 점선, <code>'-.'</code> 는 일점쇄선이다.</p>
+<code>plt.axvline()</code>은 수직선을 그리는 함수로, 여기서는 빨간 파선으로 평균값의 위치를 표시한다.
+<code>linestyle='–'</code>는 파선(대시선)을 의미하며, <code>'-'</code>는 실선, <code>':'</code>는 점선, <code>'-.'</code> 는 일점쇄선이다.</p>
 <p><code>np.random.normal(70, 10, 200)</code>은 평균 70, 표준편차 10인 정규분포를 따르는 난수 200개를 생성한다.
 이 함수는 시뮬레이션 데이터를 만들 때 자주 사용된다. 위 코드의 실행 결과는 그림 12.5에 보인 것과 같다.</p>
 <h3>산점도: 두 변수 간의 관계</h3>
@@ -700,7 +705,7 @@ plt.show()</code></pre><div class="listing-caption">코드 12.16: DataFrame에�
 <figure class="fig">
 <img class="gfx" src="img/ch12/ch12_img10.png" style="width:85%" alt="figure">
 <p><figcaption>그림 12.9: 머신러닝의 작업 흐름</figcaption></figure></p>
-<p>그림 12.9은 이 절에서 실습할 머신러닝의 작업 흐름을 보여 준다. 데이터를 준비하고, 산점도로 경향을 관찰한 뒤, 모델을 학습시켜 예측하고, 결과를 시각화하여 평가한다.</p>
+<p>그림 12.9는 이 절에서 실습할 머신러닝의 작업 흐름을 보여 준다. 데이터를 준비하고, 산점도로 경향을 관찰한 뒤, 모델을 학습시켜 예측하고, 결과를 시각화하여 평가한다.</p>
 <h3>데이터 준비</h3>
 <p>이 절에서는 앞서 12.4절 산점도 단원에서 다룬 코드 12.14에서 생성한 공부 시간 <code>study_hours</code>와 시험 점수 <code>scores</code> 데이터를 그대로 사용한다.
 <code>np.random.seed(42)</code>로 난수를 고정한 뒤 <code>np.random.uniform(1, 10, 30)</code>으로 (30)명의 공부 시간을 만들고, 점수는 공부 시간에 비례하도록 <code>study_hours * 8 + np.random.normal(0, 5, 30) + 20</code>으로 생성하였다.
@@ -732,9 +737,9 @@ print(f'회귀선: y = {a:.2f}x + {b:.2f}')</code></pre>
 <pre class="termout">회귀선: y = 7.23x + 22.92</pre>
 <div class="listing-caption">코드 12.17: 선형 회귀 모델 학습</div>
 <p><code>model.fit(X, y)</code>가 학습의 핵심이다.
-이 한 줄 안에서 사이킷런은 데이터 점들과 직선 사이의 거리(오차)의 합이 최소가 되는 기울기와 절편을 찾는다.
+이 한 줄 안에서 사이킷런은 데이터 점들과 직선 사이의 거리(오차)를 제곱해 더한 값이 최소가 되는 기울기와 절편을 찾는다(최소제곱법).
 학습이 완료되면 <code>model.coef_</code>에 기울기(7.23), <code>model.intercept_</code>에 절편(22.92)이 저장된다.
-즉, 이 모델은 \(y = 7.23x + 22.92\)이라는 직선으로 공부 시간과 점수의 관계를 표현한다.</p>
+즉, 이 모델은 \(y = 7.23x + 22.92\)라는 직선으로 공부 시간과 점수의 관계를 표현한다.</p>
 <p><code>study_hours.reshape(-1, 1)</code>은 1차원 배열을 2차원 열 벡터(<code>[[1], [2],...]</code> 모양)로 변환한다.
 사이킷런은 특성 데이터가 2차원 배열(샘플 수 \(\times\) 특성 수) 형태여야 하므로 이 변환이 필요하다.</p>
 <h3>예측과 시각화</h3>
@@ -830,10 +835,10 @@ print(f'결정 계수: {r2:.4f}')</code></pre>
 <div class="box note"><span class="chip">잠깐</span><span class="box-title">분류 모델 평가 — Precision, Recall, F1 score</span><p>회귀 문제에서는 (R^2)로 모델이 데이터를 얼마나 잘 설명하는지 평가한다. 그러나 <strong class="term-ko">분류</strong><sup class="term">classification</sup> 문제에서는 단순히 정답 비율(<strong class="term-ko">정확도</strong><sup class="term">accuracy</sup>)만 보면 안 되는 경우가 많다. 예컨대 1000명 중 10명만 양성인 데이터에서 모두 "음성"이라고 답해도 정확도는 99%지만, 정작 찾아야 할 양성을 한 명도 맞추지 못한다. 이런 한계를 보완하기 위해 다음 세 지표가 함께 쓰인다.</p>
 <p><strong class="term-ko">정밀도</strong><sup class="term">precision</sup>는 모델이 양성이라고 예측한 것 중 <strong>실제로</strong> 양성인 비율이다. 식으로는
 \[\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}\]
-이며 여기서 (TP)<sup class="term">True Positive</sup>는 양성을 양성으로 맞춘 경우, (FP)<sup class="term">False Positive</sup>는 음성인데 양성이라고 잘못 예측한 경우이다. 스팸 필터에서 정밀도가 낮으면 정상 메일이 자꾸 스팸함으로 분류되어 사용자가 불편을 겪는다.</p>
+이며 여기서 (TP)(true positive)는 양성을 양성으로 맞춘 경우, (FP)(false positive)는 음성인데 양성이라고 잘못 예측한 경우이다. 스팸 필터에서 정밀도가 낮으면 정상 메일이 자꾸 스팸함으로 분류되어 사용자가 불편을 겪는다.</p>
 <p><strong class="term-ko">재현율</strong><sup class="term">recall</sup>은 <strong>실제</strong> 양성 중에서 모델이 양성이라고 맞춘 비율이다.
 \[\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}\]
-(FN)<sup class="term">False Negative</sup>은 양성인데 음성으로 놓친 경우이다. 암 진단처럼 <strong>놓치면 안 되는 사례</strong>가 있는 문제에서는 재현율이 더 중요하다.</p>
+(FN)(false negative)은 양성인데 음성으로 놓친 경우이다. 암 진단처럼 <strong>놓치면 안 되는 사례</strong>가 있는 문제에서는 재현율이 더 중요하다.</p>
 <p><strong class="term-ko">F1 점수</strong><sup class="term">F1 score</sup>는 정밀도와 재현율의 <strong>조화 평균</strong>이다.
 \[\text{F1} = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}\]
 두 지표가 모두 높을 때만 F1이 함께 높아지므로, 정밀도와 재현율의 균형이 중요한 문제에서 한 숫자로 모델을 비교할 때 자주 사용된다. scikit-learn에서는 <code>from sklearn.metrics import precision_score, recall_score, f1_score</code>로 불러와 손쉽게 계산할 수 있다.</p></div>
@@ -898,13 +903,13 @@ print(classification_report(y_true, y_pred, target_names=['음성', '양성']))<
 </ol></p></div></p>
 <details class="box summary" id="summary"><summary class="box-head">12장 요약</summary><div class="sum-body"><ul>
 <li><strong>데이터 과학</strong>은 데이터로부터 유용한 지식과 통찰을 추출하는 학문으로, 데이터 수집 \(\rightarrow\) 정리 \(\rightarrow\) 분석 \(\rightarrow\) 시각화 \(\rightarrow\) 의사결정의 5단계 워크플로우로 이루어진다. 파이썬은 NumPy, pandas, matplotlib, scikit-learn 등 풍부한 라이브러리 생태계 덕분에 데이터 과학의 핵심 도구로 자리잡았다.</li>
-<li><strong>판다스</strong>(pandas)의 <code>Series</code>는 인덱스가 있는 1차원 배열이고, <code>DataFrame</code>은 여러 Series가 열로 묶인 2차원 표 구조이다. <code>pd.read_csv()</code>로 CSV 파일을 DataFrame으로 읽고, <code>df.to_csv()</code>로 저장할 수 있다.</li>
-<li><strong>탐색적 데이터 분석</strong>(EDA)에는 <code>head()</code>/<code>tail()</code>(처음/끝 확인), <code>shape</code>(행·열 수), <code>info()</code>(데이터 타입), <code>describe()</code>(통계 요약)를 활용한다.</li>
+<li><strong class="term-ko">판다스</strong><sup class="term">pandas</sup>의 <code>Series</code>는 인덱스가 있는 1차원 배열이고, <code>DataFrame</code>은 여러 Series가 열로 묶인 2차원 표 구조이다. <code>pd.read_csv()</code>로 CSV 파일을 DataFrame으로 읽고, <code>df.to_csv()</code>로 저장할 수 있다.</li>
+<li><strong class="term-ko">탐색적 데이터 분석</strong><sup class="term">EDA</sup>에는 <code>head()</code>/<code>tail()</code>(처음/끝 확인), <code>shape</code>(행·열 수), <code>info()</code>(데이터 타입), <code>describe()</code>(통계 요약)를 활용한다.</li>
 <li>데이터 선택: <code>df['열이름']</code>으로 특정 열을 선택하고, <code>df[조건식]</code>으로 조건에 맞는 행을 필터링할 수 있다. <code>sort_values()</code>로 특정 열 기준으로 정렬하고, 새로운 열을 추가하여 파생 변수를 만들 수 있다.</li>
 <li><strong>결측값</strong>(NaN) 처리: <code>isnull().sum()</code>으로 결측값 개수를 확인하고, <code>dropna()</code>로 결측값이 있는 행을 삭제하거나, <code>fillna(값)</code>으로 특정 값(평균 등)으로 대체한다. 데이터가 충분하면 삭제, 부족하면 대체가 적합하다.</li>
 <li><code>groupby('열이름').집계함수()</code>로 그룹별 합계, 평균, 개수 등을 계산할 수 있으며, 이는 부서별·지역별 통계를 내는 데 핵심적으로 사용된다.</li>
 <li><strong>matplotlib</strong>를 이용하면 선 그래프(<code>plot</code>, 시계열), 막대 그래프(<code>bar</code>, 범주 비교), 히스토그램(<code>hist</code>, 분포), 산점도(<code>scatter</code>, 관계), 원형 그래프(<code>pie</code>, 비율) 등 다양한 시각화가 가능하다.</li>
-<li><strong>머신러닝</strong>은 데이터를 기반으로 패턴을 학습하고 예측하는 기술이며, <strong>지도학습</strong>은 정답(레이블)이 있는 데이터로 학습한다. <strong>특성</strong>(feature)은 입력 변수, <strong>레이블</strong>(label)은 예측 대상이다.</li>
+<li><strong>머신러닝</strong>은 데이터를 기반으로 패턴을 학습하고 예측하는 기술이며, <strong>지도학습</strong>은 정답(레이블)이 있는 데이터로 학습한다. <strong class="term-ko">특성</strong><sup class="term">feature</sup>은 입력 변수, <strong class="term-ko">레이블</strong><sup class="term">label</sup>은 예측 대상이다.</li>
 </ul></div></details>
 <details class="box exercise" id="exercises"><summary class="box-head">12장 연습문제</summary><div class="ex-body"><ol>
 <li class="ex-item" data-ex="1"><span class="diff"><span class="d1">★</span></span>  다음 딕셔너리를 이용하여 pandas DataFrame을 생성하고, <code>head()</code>, <code>describe()</code>를 호출하여 데이터를 탐색하시오.
@@ -917,7 +922,8 @@ print(classification_report(y_true, y_pred, target_names=['음성', '양성']))<
 인구밀도를 기준으로 내림차순 정렬하여 출력하시오.</li>
 <li class="ex-item" data-ex="3"><span class="diff"><span class="d2">★★</span></span>  결측값이 포함된 다음 데이터에 대해 <code>dropna()</code>와 <code>fillna(평균)</code>을 각각 적용하고,
 두 결과의 차이를 비교하여 설명하시오.</p>
-<p><pre class="line-numbers"><code class="language-python">import numpy as np
+<p><pre class="line-numbers"><code class="language-python">import pandas as pd
+import numpy as np
 df = pd.DataFrame({
     '이름': ['A', 'B', 'C', 'D', 'E'],
     '점수': [85, np.nan, 72, np.nan, 90]
@@ -925,8 +931,8 @@ df = pd.DataFrame({
 <li class="ex-item" data-ex="4"><span class="diff"><span class="d3">★★★</span></span>  scikit-learn의 <code>load_wine()</code> 데이터셋을 사용하여 와인 분류 모델을 만들어 보시오.
 <code>DecisionTreeClassifier</code>로 학습하고, 테스트 정확도를 출력하시오.
 (힌트: <code>from sklearn.datasets import load_wine</code>)</li>
-<li class="ex-item" data-ex="5"><span class="diff"><span class="d2">★★</span></span>  pandas의 <code>groupby()</code>를 사용하여 1번 문제의 도시 데이터를 면적 기준으로 두 그룹(500 이상/미만)으로 나누고, 그룹별 평균 인구를 계산하시오.</li>
-<li class="ex-item" data-ex="6"><span class="diff"><span class="d2">★★</span></span>  데이터 과학의 5단계 워크플로우(수집, 정제, 분석, 시각화, 의사결정)를 각각 설명하고,
+<li class="ex-item" data-ex="5"><span class="diff"><span class="d2">★★</span></span>  pandas의 <code>groupby()</code>를 사용하여 1번 문제의 도시 데이터를 면적 기준으로 두 그룹(700 이상/미만)으로 나누고, 그룹별 평균 인구를 계산하시오.</li>
+<li class="ex-item" data-ex="6"><span class="diff"><span class="d2">★★</span></span>  데이터 과학의 5단계 워크플로우(수집, 정리, 분석, 시각화, 의사결정)를 각각 설명하고,
 각 단계에서 사용하는 대표적인 파이썬 함수나 메소드를 하나씩 예시하시오.</li>
 <li class="ex-item" data-ex="7"><span class="diff"><span class="d2">★★</span></span>  matplotlib를 사용하여 다음 데이터를 <strong class="term-ko">선 그래프</strong><sup class="term">line plot</sup>로 시각화하시오.
 제목, 축 레이블, 범례를 포함하시오.
@@ -943,7 +949,7 @@ users = [35, 25, 20, 12, 8]</code></pre></li>
 각각 선 그래프, 막대 그래프, 히스토그램, 산점도를 하나의 그림에 배치하시오. 전체 제목(<code>suptitle</code>)을 붙이시오.</li>
 <li class="ex-item" data-ex="12"><span class="diff"><span class="d2">★★</span></span>  1번 문제의 도시 데이터를 사용하여 다음을 수행하시오.
 <ol type="a">
-<li>인구와 면적 간의 상관계수를 <code>df.corr()</code> 또는 <code>np.corrcoef()</code>로 계산하시오.</li>
+<li>인구와 면적 간의 상관계수를 <code>df[['인구(만명)', '면적(km2)']].corr()</code> 또는 <code>np.corrcoef()</code>로 계산하시오.</li>
 <li>상관계수의 의미를 해석하시오.</li>
 <li>인구 기준으로 상위 3개 도시를 필터링하여 출력하시오.</li>
 </ol></li>

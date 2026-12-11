@@ -67,7 +67,7 @@
 </div>
 <div class="center"><img class="chapfig" src="img/ch11/ch11_img01.jpg" alt="chapter art"><br>
 <details class="box goals"><summary class="box-head">이 장을 마치면</summary><div class="goals-body"><ul>
-<li>리스트·딕셔너리·집합 컴프리헨션으로 간결한 코드를 작성할 수 있다.</li>
+<li>리스트 축약 표현(컴프리헨션)으로 간결한 코드를 작성할 수 있다.</li>
 <li><code>lambda</code>, <code>filter()</code>, <code>map()</code>을 상황에 맞게 활용할 수 있다.</li>
 <li>넘파이(NumPy)의 <code>ndarray</code> 특성과 장점을 이해할 수 있다.</li>
 <li>벡터화 연산과 브로드캐스팅으로 효율적으로 계산할 수 있다.</li>
@@ -111,8 +111,8 @@ print('100과 200의 합:', add(100, 200))</code></pre>
 <pre class="termout">100과 200의 합: 300</pre>
 <div class="listing-caption">코드 11.2: 람다 함수로 두 수의 합 구하기</div>
 <p>위 코드를 살펴보면 <code>lambda</code>라는 키워드로 람다 함수를 정의하는데, <code>x</code>, <code>y</code>를 매개변수로 받고 표현식 <code>x + y</code>를 반환하는 기능을 가지고 있다.
-이때 <code>def add(x, y):</code>와 같은 헤드 필요 없이 인자 두 개를 더하는 기능을 가지는 형태로 구성되어 있다.
-이제 이 익명의 함수(lambda)의 변수 <code>add</code>에 대입해 준 다음 <code>add</code>라는 람다 함수에 100, 200 매개변수를 넣어서 덧셈 연산을 수행하고 있다.</p>
+이때 <code>def add(x, y):</code>와 같은 헤더 없이 인자 두 개를 더하는 기능을 가지는 형태로 구성되어 있다.
+이 익명의 함수(lambda)를 변수 <code>add</code>에 대입한 다음, <code>add</code>라는 람다 함수에 100, 200을 인자로 넣어서 덧셈 연산을 수행하고 있다.</p>
 <p>그림 11.1은 일반 함수와 람다 함수의 구조를 비교하여 보여 준다.</p>
 <figure class="fig">
 <img class="gfx" src="img/ch11/ch11_img02.png" style="width:85%" alt="figure">
@@ -125,7 +125,7 @@ print('100과 200의 합:', add(100, 200))</code></pre>
 <code>return</code> 문 없이 콜론 뒤의 표현식이 자동으로 반환된다.
 정리하면 람다 함수는 <code>return</code> 문도 없고 함수의 이름도 없는 아주 간략화된 함수이다.
 그리고 람다 함수의 반환 값은 변수 없이 식 한 줄로 표현할 수 있어야 하기 때문에, 복잡한 함수가 필요하면 <code>def</code> 키워드로 함수를 정의해야 한다.</p>
-<p>람다 함수의 호출은 일반 함수와 같이 반환 값 뒤에 매개변수들을 괄호로 둘러싸주면 된다.
+<p>람다 함수의 호출은 일반 함수와 같이 람다 표현식(또는 그것을 담은 변수) 뒤에 인자들을 괄호로 묶어 전달하면 된다.
 다음은 람다 함수의 정의 방법과 인자 전달 방법을 보여 준다.</p>
 <div class="listing"><pre class="line-numbers"><code class="language-python"># 람다 함수 정의와 호출
 (lambda x, y : x + y)(100, 200) # 300을 반환</code></pre><div class="listing-caption">코드 11.4: 람다 함수 정의와 즉시 호출</div></div>
@@ -185,7 +185,7 @@ for a in filter(adult_func, ages): # filter() 함수로 필터링
 <div class="listing-caption">코드 11.7: 일반 함수로 성인 나이 필터링</div>
 <p>이 기능을 구현하기 위하여 변수 <code>n</code>의 값이 성년의 나이인 19세 이상이면 <code>True</code>를, 19세 미만이면 <code>False</code>를 반환하는 <code>adult_func()</code> 함수를 생성하였다.
 함수의 외부에는 임의의 나이 값을 가지는 <code>ages</code> 리스트가 있으며, 이를 <code>filter()</code> 함수에 <code>adult_func()</code> 함수와 필터링할 반복가능한 리스트 변수 <code>ages</code>를 인자로 넣어주었다.
-이 <code>filter()</code> 함수는 <code>ages</code>의 요소들을 하나씩 <code>adult_func()</code> 함수에 인자로 넣어 <code>True</code>가 반환되는 요소만 묶은 리스트를 반환해 온다.
+이 <code>filter()</code> 함수는 <code>ages</code>의 요소들을 하나씩 <code>adult_func()</code> 함수에 인자로 넣어 <code>True</code>가 반환되는 요소만 걸러 주는 filter 객체를 반환한다. 리스트로 쓰려면 <code>list()</code>로 감싸야 한다.
 따라서 <code>ages</code> 변수의 요소에서 성년의 나이가 아직 되지 않은 18, 13은 출력되지 않는다.</p>
 <p>여기에서 사용된 <code>adult_func()</code> 함수는 다음과 같은 특징이 있음을 알 수 있다.
 알고리즘이 비교적 단순하고, 별도의 내부 변수가 필요 없으며, 성년 리스트를 필터링한 후 더 이상 재사용할 필요가 없다.
@@ -198,7 +198,7 @@ print('성년 나이 목록:', adult_ages)</code></pre>
 <p>비록 코드는 단순하지만, 필터링 역할은 같기 때문에 결과는 이전과 동일한 것을 확인할 수 있다.
 이와 같이 람다 함수를 사용하면 간결하면서도 핵심적인 알고리즘에 집중할 수 있다는 장점이 있으며,
 일반적으로 특정한 목적으로 한번 사용한 후 뒤에는 재사용하지 않는 특징이 있다.</p>
-<p>그림 11.2은 <code>filter()</code> 함수의 동작 과정을 시각적으로 보여 준다.</p>
+<p>그림 11.2는 <code>filter()</code> 함수의 동작 과정을 시각적으로 보여 준다.</p>
 <figure class="fig">
 <img class="gfx" src="img/ch11/ch11_img03.png" style="width:85%" alt="figure">
 <p><figcaption>그림 11.2: filter() 함수의 동작</figcaption></figure></p>
@@ -286,6 +286,7 @@ print(s_list)</code></pre>
 ages = [34, 39, 20, 18, 13, 54]
 adult_ages = list(filter(lambda x: x &gt;= 19, ages))
 print('성년 나이 목록:', adult_ages)</code></pre><div class="listing-caption">코드 11.18: filter와 람다 방식</div></div>
+<pre class="pyout">성년 나이 목록: [34, 39, 20, 54]</pre>
 <p>위의 코드는 다음과 같은 리스트 축약 표현을 사용할 수 있다.</p>
 <pre class="line-numbers"><code class="language-python"># 리스트 축약 표현을 사용한 방법
 ages = [34, 39, 20, 18, 13, 54]
@@ -331,7 +332,7 @@ print('성년 나이 목록:', [x for x in ages if x &gt;= 19])</code></pre>
 <li><code>filter(함수, 반복가능객체)</code>  —  조건에 맞는 요소만 걸러낸다.</li>
 <li><code>map(함수, 반복가능객체)</code>  —  각 요소에 함수를 적용한 결과를 반환한다.</li>
 <li><code>[표현식 for x in 반복가능객체 if 조건]</code>  —  리스트 축약 표현은 <code>filter</code>와 <code>map</code>의 기능을 한 줄로 표현한다.</li>
-<li>리스트 축약 표현은 파이썬의 고급 기능으로 자주 사용되며, <code>map()</code>보다 직관적이고 속도도 빠르다.</li>
+<li>리스트 축약 표현은 파이썬의 고급 기능으로 자주 사용되며, <code>map()</code>에 람다를 넘기는 방식보다 직관적이고 대체로 더 빠르다.</li>
 </ul></div>
 <h2 id="sec3">11.3 넘파이 라이브러리</h2>
 <p>8장에서 우리는 여러 가지 라이브러리 모듈에 대해서 알아보았다.
@@ -350,7 +351,7 @@ print('성년 나이 목록:', [x for x in ages if x &gt;= 19])</code></pre>
 </ol>
 <h3>넘파이 설치와 임포트</h3>
 <p>파이썬의 여러 가지 기능과 데이터 과학, 과학 계산용 패키지를 묶어 둔 대표적인 프로그램이 바로 <strong class="term-ko">아나콘다</strong><sup class="term">Anaconda</sup> 배포판인데, 이 배포판을 설치하면 파이썬과 함께 넘파이도 설치된다.
-하지만 일반적인 경우 윈도우나 리눅스, 맥 운영체계의 명령 프롬프트상에서 <code>pip</code>를 이용하여 설치하는 과정이 필요하다.
+하지만 일반적인 경우 윈도우나 리눅스, 맥 운영체제의 명령 프롬프트상에서 <code>pip</code>를 이용하여 설치하는 과정이 필요하다.
 <code>pip</code>는 <strong>파이썬의 패키지 관리 소프트웨어</strong>로 파이썬 표준 라이브러리에 포함되지 않은 외부 라이브러리를 설치하도록 도와주는 도구이다.</p>
 <pre class="pyout pyrepl"><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>numpy</pre>
 <p>넘파이를 사용할 때는 관례적으로 <code>np</code>라는 별명을 붙여 임포트한다.
@@ -358,9 +359,9 @@ print('성년 나이 목록:', [x for x in ages if x &gt;= 19])</code></pre>
 <div class="listing"><pre class="line-numbers"><code class="language-python">import numpy as np</code></pre><div class="listing-caption">코드 11.20: 넘파이 관례적 임포트</div></div>
 <h3>ndarray 생성</h3>
 <p>넘파이 패키지에는 <code>ndarray</code>라는 <strong>다차원 배열</strong> 클래스가 있는데, 이 클래스에는 동일한 형의 자료 값을 연속적으로 저장할 수 있다.
-파이썬의 리스트 클래스에는 문자나, 정수, 실수 등을 섞어서 연속적으로 저장할 수 있지만, <code>ndarray</code>에서는 빠른 연산을 위해 이러한 기능은 지원하지 않는다.
+파이썬의 리스트 클래스에는 문자, 정수, 실수 등을 섞어서 연속적으로 저장할 수 있지만, <code>ndarray</code>에서는 빠른 연산을 위해 이러한 기능은 지원하지 않는다.
 또한, 넘파이 다차원 배열은 형태, 항목의 크기, 차원, 항목의 바이트 크기 등의 속성들이 내부에 포함되어 있다.</p>
-<p>다음 실습 코드와 같이 <code>a = np.array([1, 2, 3])</code>과 같이 3개의 정수 값을 요소로 가지는 <code>ndarray</code>를 생성하여 그 속성을 하나하나 살펴보도록 하자.</p>
+<p>다음 실습 코드와 같이 <code>a = np.array([1, 2, 3])</code>으로 3개의 정수 값을 요소로 가지는 <code>ndarray</code>를 생성하여 그 속성을 하나하나 살펴보도록 하자.</p>
 <pre class="line-numbers"><code class="language-python">import numpy as np
 
 a = np.array([1, 2, 3])         # 리스트로 1차원 배열 생성
@@ -399,8 +400,8 @@ itemsize: 8</pre>
 정수값을 원소로 가지는 경우 디폴트 데이터 타입은 <code>int64</code>라는 64비트 정수형 자료형이다(64비트 운영체제 기준).
 다음으로는 <code>itemsize</code>인데 이것은 배열 원소 객체의 크기를 바이트 단위로 표시한다.
 <code>int64</code>라는 64비트 정수형 자료형의 경우 <code>itemsize</code>는 8, <code>float64</code>라는 자료형도 8바이트이므로 <code>itemsize</code>는 8이 된다.
-<code>size</code>는 배열 원소의 개수인데 다음 코드와 같이 3개의 원소가 있을 경우 그 값은 3이 된다.</p>
-<p>그림 11.4은 1차원 및 2차원 <code>ndarray</code>의 구조를 시각적으로 보여 준다.</p>
+<code>size</code>는 배열 원소의 개수인데 위 코드와 같이 3개의 원소가 있을 경우 그 값은 3이 된다.</p>
+<p>그림 11.4는 1차원 및 2차원 <code>ndarray</code>의 구조를 시각적으로 보여 준다.</p>
 <figure class="fig">
 <img class="gfx" src="img/ch11/ch11_img05.png" style="width:100%" alt="figure">
 <p><figcaption>그림 11.4: ndarray의 구조</figcaption></figure></p>
@@ -514,7 +515,7 @@ print('평균:', student_sum / 2)</code></pre>
 <p>브로드캐스팅은 크기가 다른 배열이나 배열과 스칼라 값 사이의 연산을 자동으로 처리하는 기능이다. <figure class="fig"></p>
 <img class="gfx" src="img/ch11/ch11_img06.png" style="width:85%" alt="figure">
 <p><figcaption>그림 11.5: 넘파이 브로드캐스팅</figcaption></figure></p>
-<p>그림 11.5은 브로드캐스팅의 동작 과정을 보여 준다. 스칼라 값 100이 배열과 같은 크기로 자동 확장되어 원소별 연산이 수행된다.</p>
+<p>그림 11.5는 브로드캐스팅의 동작 과정을 보여 준다. 스칼라 값 100이 배열과 같은 크기로 자동 확장되어 원소별 연산이 수행된다.</p>
 <p>만일 A 회사의 사원 4명의 급여가 각각 300, 360, 400, 380만 원이라고 할 때, 회사에서 이들에게 100만 원의 상여금을 지급하는 경우를 생각해 보자.
 이 경우 이 값들을 넘파이 다차원 배열로 만든 후 <code>+ 100</code> 연산으로 모든 값에 100을 더할 수 있다.
 만일 이들의 급여를 일괄적으로 20% 인상할 경우 <code>* 1.2</code>를 통해 일괄적으로 인상된 급여를 출력하는 것도 브로드캐스팅을 이용하여 쉽게 할 수 있을 것이다.</p>
@@ -641,10 +642,10 @@ print(a.flatten()) # 1차원 배열로 평탄화</code></pre>
 <li><code>max()</code>, <code>min()</code>, <code>mean()</code>, <code>sum()</code>, <code>flatten()</code> 등의 메소드로 배열을 분석하고 변환할 수 있다.</li>
 </ul></div>
 <p><span id="labs"></span><div class="box lab"><div class="lab-title">실습을 통한 11 장 개념 정리</div><ol>
-<li>리스트 컴프리헨션을 이용하여 1부터 10까지 각 정수의 제곱을 담은 리스트를 생성하고 출력하시오.
+<li>리스트 축약 표현을 이용하여 1부터 10까지 각 정수의 제곱을 담은 리스트를 생성하고 출력하시오.
 <p><pre class="line-numbers"><code class="language-python">squares = [n * n for n in range(1, 11)]
 print(squares)     # [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]</code></pre></li>
-<li>딕셔너리 컴프리헨션으로 영어 단어 리스트 <code>['apple', 'banana', 'cherry']</code>의 각 단어를 키로, 단어의 길이를 값으로 하는 딕셔너리를 만들어 출력하시오.</p>
+<li>딕셔너리 축약 표현으로 영어 단어 리스트 <code>['apple', 'banana', 'cherry']</code>의 각 단어를 키로, 단어의 길이를 값으로 하는 딕셔너리를 만들어 출력하시오.</p>
 <p><pre class="line-numbers"><code class="language-python">words = ['apple', 'banana', 'cherry']
 length_map = {w: len(w) for w in words}
 print(length_map)    # {'apple': 5, 'banana': 6, 'cherry': 6}</code></pre></li>
@@ -671,7 +672,7 @@ scores = np.array([
 boosted = scores + 5           # 브로드캐스팅
 print(boosted)
 print('학생별 평균:', boosted.mean(axis=1))</code></pre></li>
-<li><strong>넘파이의 위력  —  배열 연산 vs 원소별 순회</strong>: 1,000만 개의 수에 대해 같은 계산(\(y = x^2 + 2x + 1\))을 수행할 때, 파이썬 리스트 컴프리헨션과 넘파이의 벡터 연산이 얼마나 차이가 나는지 <code>time.time()</code>으로 측정해 비교하시오. 넘파이가 수십 배 빠르다는 점을 직접 확인할 수 있다.</p>
+<li><strong>넘파이의 위력  —  배열 연산 vs 원소별 순회</strong>: 1,000만 개의 수에 대해 같은 계산(\(y = x^2 + 2x + 1\))을 수행할 때, 파이썬 리스트 축약 표현과 넘파이의 벡터 연산이 얼마나 차이가 나는지 <code>time.time()</code>으로 측정해 비교하시오. 넘파이가 수십 배 빠르다는 점을 직접 확인할 수 있다.</p>
 <pre class="line-numbers"><code class="language-python">import numpy as np
 import time
 
@@ -688,13 +689,13 @@ t_np = time.time() - start
 print(f'파이썬 리스트: {t_py:.3f}초')
 print(f'넘파이 배열: {t_np:.3f}초')
 print(f'속도 향상: {t_py / t_np:.1f}배')</code></pre>
-<p>넘파이는 <strong>벡터화 연산</strong>으로 모든 원소를 C 수준에서 한꺼번에 처리하므로 원소를 하나씩 돌리는 리스트 컴프리헨션보다 수십 배 빠르다. 이 차이는 데이터가 클수록 커진다.</li>
+<p>넘파이는 <strong>벡터화 연산</strong>으로 모든 원소를 C 수준에서 한꺼번에 처리하므로 원소를 하나씩 돌리는 리스트 축약 표현보다 수십 배 빠르다. 이 차이는 데이터가 클수록 커진다.</li>
 </ol></p></div></p>
 <details class="box summary" id="summary"><summary class="box-head">11장 요약</summary><div class="sum-body"><ul>
 <li><strong>람다 함수</strong>는 <code>lambda 매개변수: 표현식</code> 형태의 이름 없는 간단한 함수로, 한 줄로 표현할 수 있는 일회성 연산에 적합하다.</li>
 <li><code>filter(함수, 반복 가능 객체)</code> 함수는 조건에 맞는 요소만 걸러내어 반환하고, <code>map(함수, 반복 가능 객체)</code> 함수는 각 요소에 함수를 적용한 결과를 반환한다. 람다 함수와 함께 사용하면 간결하게 작성할 수 있다.</li>
-<li><strong>리스트 축약 표현</strong>(list comprehension) <code>[표현식 for x in 리스트 if 조건]</code>은 <code>filter()</code>와 <code>map()</code>의 기능을 더 간결하고 직관적으로 대체하며, 파이썬에서 가장 많이 사용되는 관용적 표현이다.</li>
-<li><strong>넘파이</strong>(NumPy)는 과학·공학 계산의 핵심 라이브러리로, 파이썬 리스트보다 훨씬 빠른 다차원 배열 <code>ndarray</code>를 제공한다.</li>
+<li><strong class="term-ko">리스트 축약 표현</strong><sup class="term">list comprehension</sup> <code>[표현식 for x in 리스트 if 조건]</code>은 <code>filter()</code>와 <code>map()</code>의 기능을 더 간결하고 직관적으로 대체하며, 파이썬에서 가장 많이 사용되는 관용적 표현이다.</li>
+<li><strong class="term-ko">넘파이</strong><sup class="term">NumPy</sup>는 과학·공학 계산의 핵심 라이브러리로, 파이썬 리스트보다 훨씬 빠른 다차원 배열 <code>ndarray</code>를 제공한다.</li>
 <li>넘파이 배열은 <code>np.array()</code>, <code>np.zeros()</code>, <code>np.ones()</code>, <code>np.arange()</code>, <code>np.linspace()</code>, <code>np.random</code> 등 다양한 방법으로 생성할 수 있다. <code>shape</code>(형상), <code>ndim</code>(차원 수), <code>dtype</code>(원소 자료형), <code>size</code>(전체 원소 수) 등의 속성으로 배열의 구조를 확인한다.</li>
 <li><strong>벡터화 연산</strong>은 같은 크기의 배열끼리 원소별로 연산이 자동 수행되는 것이며, <strong>브로드캐스팅</strong>은 크기가 다른 배열이나 스칼라 값과의 연산을 자동으로 확장하여 처리하는 기능이다.</li>
 <li>원소별 곱(<code>*</code>)과 행렬 곱(<code>@</code>)은 서로 다른 연산이다. <code>*</code>는 같은 위치의 원소끼리 곱하고, <code>@</code>는 선형대수의 행렬 곱셈을 수행한다.</li>
@@ -718,7 +719,7 @@ print(f'속도 향상: {t_py / t_np:.1f}배')</code></pre>
 <li><code>np.sort()</code>를 이용하여 오름차순 정렬 결과를 출력하시오.</li>
 </ol></li>
 <li class="ex-item" data-ex="4"><span class="diff"><span class="d3">★★★</span></span>  넘파이를 이용하여 5명의 학생에 대해 중간(<code>mid</code>)과 기말(<code>fin</code>) 성적 배열을 만들고, 총점과 평균을 계산하여 출력하시오.
-평균이 60점 이상인 학생의 인덱스를 불리언 인덱싱으로 구하시오.</li>
+평균이 60점 이상인 학생의 평균 점수를 불리언 인덱싱으로 추출하시오.</li>
 <li class="ex-item" data-ex="5"><span class="diff"><span class="d3">★★★</span></span>  2\(\times\)2 행렬 <code>a = [[1, 2], [3, 4]]</code>와 <code>b = [[5, 6], [7, 8]]</code>에 대해 원소별 곱(<code>a * b</code>)과 행렬 곱(<code>a @ b</code>)을 각각 계산하고 결과의 차이를 설명하시오.</li>
 <li class="ex-item" data-ex="6"><span class="diff"><span class="d2">★★</span></span>  리스트 축약 표현을 이용하여 다음을 한 줄로 작성하시오.
 <ol type="a">
@@ -739,7 +740,7 @@ print(a.sum(axis=1))</code></pre></li>
 <li class="ex-item" data-ex="9"><span class="diff"><span class="d3">★★★</span></span>  <code>filter()</code>와 <code>map()</code>의 차이점을 설명하고, 리스트 <code>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]</code>에서
 홀수만 골라 각각 제곱한 결과를 출력하는 코드를 <code>filter()</code>, <code>map()</code>, 람다 함수를 조합하여 작성하시오.</li>
 <li class="ex-item" data-ex="10"><span class="diff"><span class="d3">★★★</span></span>  딕셔너리 축약 표현을 사용하여, 문자열 <code>s = 'hello world'</code>의 각 문자를 키로, 해당 문자의 등장 횟수를 값으로 가지는 딕셔너리를 생성하시오. (공백 포함)</li>
-<li class="ex-item" data-ex="11"><span class="diff"><span class="d3">★★★</span></span>  제너레이터 표현식을 사용하여 1부터 100까지의 정수 중 제곱수(1, 4, 9, 16, …)만 모아 합계를 구하는 코드를 한 줄로 작성하시오.
+<li class="ex-item" data-ex="11"><span class="diff"><span class="d3">★★★</span></span>  리스트 축약 표현을 사용하여 1부터 100까지의 정수 중 제곱수(1, 4, 9, 16, …)만 모아 합계를 구하는 코드를 한 줄로 작성하시오.
 (힌트: <code>int(x**0.5)**2 == x</code>로 제곱수 판별)</li>
 <li class="ex-item" data-ex="12"><span class="diff"><span class="d3">★★★</span></span>  넘파이 배열 <code>a = np.array([1, 2, 3])</code>과 <code>b = np.array([[10], [20], [30]])</code>에 대해 <code>a + b</code>의 결과를 쓰고, 브로드캐스팅이 어떻게 적용되는지 설명하시오.</li>
 <li class="ex-item" data-ex="13"><span class="diff"><span class="d2">★★</span></span>  넘파이의 <code>np.random.seed(42)</code>를 설정한 뒤, 0과 1 사이의 난수 10개를 생성하고 평균과 표준편차를 출력하시오.

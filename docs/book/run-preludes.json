@@ -2,6 +2,8 @@
  "vld44r": "def greet(name, greeting='안녕하세요'):\n    print(f'{greeting}, {name}님!')\n\n",
  "weaa92": "import pandas as pd\n\ndata = {\n    '이름': ['Hong', 'Kim', 'Lee', 'Park', 'Choi'], # 4번 그래프에 표시\n    '국어': [85, 90, 78, 92, 88],\n    '영어': [80, 95, 82, 70, 88],\n    '수학': [90, 85, 88, 95, 92],\n}\ndf = pd.DataFrame(data)\nprint(df.head())\nprint(df.describe())\n\n",
  "yt166v": "import pandas as pd\n\ndata = {\n    '이름': ['Hong', 'Kim', 'Lee', 'Park', 'Choi'], # 4번 그래프에 표시\n    '국어': [85, 90, 78, 92, 88],\n    '영어': [80, 95, 82, 70, 88],\n    '수학': [90, 85, 88, 95, 92],\n}\ndf = pd.DataFrame(data)\nprint(df.head())\nprint(df.describe())\n\n",
- "1xswv1s": "import pandas as pd\n",
- "b9o6rv": "from flask import Flask\n\napp = Flask(__name__)\n\n"
+ "1icdevc": "import pandas as pd\n",
+ "b9o6rv": "from flask import Flask\n\napp = Flask(__name__)\n\n",
+ "17gwsv2": "def print_sum(a, b):\n    result = a + b\n    print(a, '+', b, '=', result)\n\n",
+ "hs1r5v": "person = {'이름': '홍길동', '나이': 27, '직업': '율도국 왕'}\n\n"
 }

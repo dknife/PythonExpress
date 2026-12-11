@@ -2,7 +2,7 @@
 # 코드 8.7: 구체적 예외와 일반 Exception을 함께 처리
 
 try:
-# b = 2 / 0
+    # b = 2 / 0
     a = 1 + '백'
 except ZeroDivisionError: # 0으로 나누기 예외 처리
     print('0으로 나누기 오류')
